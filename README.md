@@ -2,7 +2,7 @@
 
 iPhone・iPad 向けアプリ [JPKeysJam](https://apps.apple.com/jp/app/jpkeysjam/id6829560423) の Web 版です。正しい鍵を押すと曲が進み、伴奏もそこまで鳴る「弾くまで待つ」ガイドで、MIDI 鍵盤（JP-MIDIKey13／25 など）で曲を弾けます。入っているのは著作権の切れた曲だけです。
 
-公開 URL: https://junpeiwada.github.io/JPKeysJamWeb/
+公開 URL: https://junpeiwada.com/JPKeysJamWeb/
 
 ## 使い方
 

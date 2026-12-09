@@ -15,7 +15,7 @@ function themeColorHtml(): Plugin {
   }
 }
 
-// GitHub Pages の https://junpeiwada.github.io/JPKeysJamWeb/ に置くため base を固定する
+// GitHub Pages の https://junpeiwada.com/JPKeysJamWeb/ に置くため base を固定する
 export default defineConfig({
   base: '/JPKeysJamWeb/',
   plugins: [

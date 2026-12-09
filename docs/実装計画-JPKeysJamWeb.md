@@ -160,7 +160,7 @@ npm run typecheck && npm test && npm run build && ls dist/sw.js dist/manifest.we
 
 ## フェーズ5: GitHub Pages で公開
 
-**目標**: `https://junpeiwada.github.io/JPKeysJamWeb/` で誰でも開け、Android の Chrome で MIDI 鍵盤を使って弾ける。
+**目標**: `https://junpeiwada.com/JPKeysJamWeb/` で誰でも開け、Android の Chrome で MIDI 鍵盤を使って弾ける。
 
 ### タスク
 
@@ -171,9 +171,9 @@ npm run typecheck && npm test && npm run build && ls dist/sw.js dist/manifest.we
 ### 完了確認
 
 ```bash
-curl -sI https://junpeiwada.github.io/JPKeysJamWeb/ | head -1
+curl -sI https://junpeiwada.com/JPKeysJamWeb/ | head -1
 # 期待: HTTP/2 200
-curl -s https://junpeiwada.github.io/JPKeysJamWeb/songs/songs.json | python3 -c "import json,sys;print(len(json.load(sys.stdin)))"
+curl -s https://junpeiwada.com/JPKeysJamWeb/songs/songs.json | python3 -c "import json,sys;print(len(json.load(sys.stdin)))"
 # 期待: 133
 ```
 
