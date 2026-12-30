@@ -110,7 +110,9 @@ export function SongDetail({ song, settings, preview, onClose, onPlay }: SongDet
                 className={`song-detail__arrangement${on ? ' is-selected' : ''}`}
                 onClick={() => choose(a)}
               >
-                <span className="song-detail__arrangement-title">{headings[i]!.title}</span>
+                <span className="song-detail__arrangement-title">
+                  {song.isUserSong ? '自分の曲' : headings[i]!.title}
+                </span>
                 <span className="song-detail__arrangement-hands">{headings[i]!.hands}</span>
               </button>
             )

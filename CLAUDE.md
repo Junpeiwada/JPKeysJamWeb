@@ -22,6 +22,7 @@ npm run build      # dist/ に書き出す
 ## 約束
 
 - 曲は `npm run sync:songs` で `../JPKeysJam/Resources/Songs`（pd の公開分）からだけコピーする。`Resources/SongsDev`（全曲・著作権のある曲を含む）は絶対に入れない。曲を増減したら sync して `public/songs` をコミットする
+- 著作権のある曲は、アプリの「自分の曲」から端末の MIDI を開いて弾く（`src/library/userSongs.ts`。localStorage にだけ保存し、送信もコミットもしない）
 - 音源は `npm run make:soundfont` で GeneralUser-GS.sf2 からピアノだけを書き出す
 - 色の値は `src/theme.ts` と `src/styles.css` にしか書かない（JPKeyboardUI の Theme.swift と同じ値）
 - ch は 0 始まり（0 = ch1 = 右手、1 = ch2 = 左手）

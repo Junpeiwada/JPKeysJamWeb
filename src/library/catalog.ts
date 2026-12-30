@@ -60,6 +60,8 @@ export interface SongEntry {
   added?: string
   previewMs: number
   arrangements: SongArrangement[]
+  /** 端末の MIDI ファイルから取り込んだ曲（userSongs.ts）。難しさは付いていない */
+  isUserSong?: true
 }
 
 /** 言語コードが ja なら ja、それ以外は en */

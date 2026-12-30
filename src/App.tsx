@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { keyCount, resolve as resolveKeyRange } from './guide/keyRange'
 import { PlayHistory } from './library/history'
 import { audioEngine } from './audio/engine'
 import { PreviewPlayer } from './audio/preview'
-import { loadCatalog, type SongCatalog } from './library/catalog'
+import { loadCatalog, SongCatalog } from './library/catalog'
 import { AppSettings } from './library/settings'
+import { previewOf, UserSongs } from './library/userSongs'
 import { WebMidiInput, type MidiDevice, type StartResult } from './midi/webMidi'
 import './App.css'
 import { Home } from './views/Home'
@@ -16,13 +17,25 @@ import { StartGate } from './views/StartGate'
 // アプリ全体で 1 つずつ使う
 const midi = new WebMidiInput()
 const settings = new AppSettings()
-const preview = new PreviewPlayer()
+const userSongs = new UserSongs()
+const preview = new PreviewPlayer({
+  localSong: (id) => {
+    const smf = userSongs.smf(id)
+    return smf && previewOf(smf)
+  },
+})
 const history = new PlayHistory()
 
 /** 幕 → ホーム → 曲の詳細 → 演奏。設定はシートで開く */
 export default function App() {
   const [ready, setReady] = useState(false)
-  const [catalog, setCatalog] = useState<SongCatalog | null>(null)
+  const [bundled, setBundled] = useState<SongCatalog | null>(null)
+  const [userEntries, setUserEntries] = useState(() => userSongs.entries())
+  // 同梱の曲と、端末から取り込んだ曲を合わせた一覧
+  const catalog = useMemo(
+    () => bundled && new SongCatalog([...bundled.entries, ...userEntries]),
+    [bundled, userEntries],
+  )
   const [loadError, setLoadError] = useState('')
   const [selectedID, setSelectedID] = useState<string | null>(null)
   // 演奏中の曲と譜面（null なら演奏していない）
@@ -36,7 +49,7 @@ export default function App() {
 
   const load = useCallback(() => {
     setLoadError('')
-    loadCatalog().then(setCatalog, (e: unknown) => {
+    loadCatalog().then(setBundled, (e: unknown) => {
       setLoadError(e instanceof Error ? e.message : '曲の一覧を読めませんでした')
     })
   }, [])
@@ -120,6 +133,7 @@ export default function App() {
           arrangementID={playing.arrangementID}
           midi={midi}
           settings={settings}
+          localSmf={userSongs.smf(playingSong.id)}
           onBack={() => setPlaying(null)}
           onOpenSettings={() => setSettingsOpen(true)}
           settingsOpen={settingsOpen}
@@ -136,6 +150,8 @@ export default function App() {
         catalog={catalog}
         preview={preview}
         history={history}
+        userSongs={userSongs}
+        onUserSongsChange={() => setUserEntries(userSongs.entries())}
         onSelect={setSelectedID}
         header={
           <div className="app__header">

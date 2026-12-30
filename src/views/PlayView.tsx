@@ -49,6 +49,8 @@ export interface PlayViewProps {
   arrangementID: string
   midi: WebMidiInput
   settings: AppSettings
+  /** 取り込んだ曲の中身。あれば fetch しない */
+  localSmf?: SmfSong
   /** 戻る・弾き終わりの「曲に戻る」 */
   onBack(): void
   /** 無ければ設定ボタンは出さない */
@@ -65,9 +67,13 @@ const SCREEN_VELOCITY = 100
 type Loaded = { status: 'loading' } | { status: 'error' } | { status: 'ready'; smf: SmfSong }
 
 /** 曲データを読む。song・arrangementID が変わったら読み直す */
-function useSmf(song: SongEntry, arrangementID: string): Loaded {
+function useSmf(song: SongEntry, arrangementID: string, localSmf?: SmfSong): Loaded {
   const [loaded, setLoaded] = useState<Loaded>({ status: 'loading' })
   useEffect(() => {
+    if (localSmf) {
+      setLoaded({ status: 'ready', smf: localSmf })
+      return
+    }
     const abort = new AbortController()
     setLoaded({ status: 'loading' })
     const arrangement = song.arrangements.find((a) => a.id === arrangementID) ?? song.arrangements[0]
@@ -87,7 +93,7 @@ function useSmf(song: SongEntry, arrangementID: string): Loaded {
         if (!abort.signal.aborted) setLoaded({ status: 'error' })
       })
     return () => abort.abort()
-  }, [song, arrangementID])
+  }, [song, arrangementID, localSmf])
   return loaded
 }
 
@@ -213,7 +219,7 @@ function DropdownOption(props: { selected: boolean; disabled?: boolean; onSelect
 
 export function PlayView(props: PlayViewProps): ReactElement {
   const { song, arrangementID, midi, settings, onBack, onOpenSettings, settingsOpen } = props
-  const loaded = useSmf(song, arrangementID)
+  const loaded = useSmf(song, arrangementID, props.localSmf)
   const [rootRef, viewSize] = useViewSize()
   const landscape = isLandscape(viewSize.width, viewSize.height)
   useWakeLock()

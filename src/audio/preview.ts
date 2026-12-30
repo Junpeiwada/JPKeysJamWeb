@@ -16,6 +16,8 @@ export interface PreviewPlayerOptions {
   usesTimer?: boolean
   /** 試聴 SMF の置き場所。既定は `${BASE_URL}songs/previews/` */
   baseUrl?: string
+  /** 取り込んだ曲の試聴。あれば fetch せずこれを鳴らす */
+  localSong?: (songID: string) => SmfSong | undefined
 }
 
 type Listener = (playingID: string | null) => void
@@ -24,6 +26,7 @@ export class PreviewPlayer {
   private readonly player: SmfPlayer
   private readonly fetchFn: (url: string) => Promise<Response>
   private readonly baseUrl: string
+  private readonly localSong: (songID: string) => SmfSong | undefined
   private currentID: string | null = null
   /** 要求の世代。stop() と鳴らし始めるたびに進む。読み込みの待ち中に止められた要求を鳴らさないために使う */
   private generationValue = 0
@@ -42,6 +45,7 @@ export class PreviewPlayer {
     })
     this.fetchFn = options.fetchFn ?? ((url) => fetch(url))
     this.baseUrl = options.baseUrl ?? `${import.meta.env.BASE_URL}songs/previews/`
+    this.localSong = options.localSong ?? (() => undefined)
     // 最後まで行って自分で止まったとき
     this.player.onFinished = () => {
       this.stop()
@@ -80,6 +84,8 @@ export class PreviewPlayer {
     // 先に前の曲を止め、世代を進める（読み込みの待ち中に別の曲が押されても古い要求を捨てられる）
     this.stop()
     const token = this.generationValue
+    const local = this.localSong(songID)
+    if (local) return this.playSong(local, songID, token)
     let song: SmfSong
     try {
       const response = await this.fetchFn(`${this.baseUrl}${songID}.mid`)

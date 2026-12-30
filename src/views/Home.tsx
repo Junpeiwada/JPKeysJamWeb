@@ -3,8 +3,10 @@ import type { PreviewPlayer } from '../audio/preview'
 import { genreTitle, type SongCatalog, type SongEntry, type SongGenre } from '../library/catalog'
 import { searchSongs } from '../library/search'
 import type { PlayHistory } from '../library/history'
+import type { UserSongs as UserSongStore } from '../library/userSongs'
 import { HistoryList } from './HistoryList'
 import { levelName } from './SongDetail'
+import { UserSongs } from './UserSongs'
 import './Home.css'
 
 export interface HomeProps {
@@ -15,15 +17,19 @@ export interface HomeProps {
   header?: ReactNode
   /** 弾いた曲の履歴。無ければ履歴の UI（棚・履歴の切り替え）を出さない */
   history?: PlayHistory
+  /** 端末から取り込んだ曲 */
+  userSongs: UserSongStore
+  /** 取り込んだ曲を足した・消したとき */
+  onUserSongsChange(): void
 }
 
-type Tab = 'featured' | 'history' | 'genre'
+type Tab = 'featured' | 'history' | 'genre' | 'user'
 
 /** おすすめの先頭の棚に出す最大曲数 */
 const SHELF_LIMIT = 10
 
 /** ホーム。検索欄と、おすすめ・ジャンルの切り替え */
-export function Home({ catalog, preview, onSelect, header, history }: HomeProps) {
+export function Home({ catalog, preview, onSelect, header, history, userSongs, onUserSongsChange }: HomeProps) {
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState<Tab>('featured')
   const [genre, setGenre] = useState<SongGenre | undefined>(undefined)
@@ -47,7 +53,7 @@ export function Home({ catalog, preview, onSelect, header, history }: HomeProps)
   let list: SongEntry[]
   if (searching) list = results
   else if (tab === 'featured') list = catalog.featured
-  else if (tab === 'history') list = []
+  else if (tab === 'history' || tab === 'user') list = []
   else list = activeGenre ? catalog.songs(activeGenre) : []
 
   const togglePreview = (id: string) => {
@@ -98,6 +104,15 @@ export function Home({ catalog, preview, onSelect, header, history }: HomeProps)
             >
               ジャンル
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === 'user'}
+              className={`home__tab${tab === 'user' ? ' is-selected' : ''}`}
+              onClick={() => setTab('user')}
+            >
+              自分の曲
+            </button>
           </div>
           {tab === 'genre' && (
             <div className="home__chips">
@@ -142,6 +157,9 @@ export function Home({ catalog, preview, onSelect, header, history }: HomeProps)
           onChange={() => setHistoryRev((n) => n + 1)}
         />
       )}
+      {!searching && tab === 'user' && (
+        <UserSongs userSongs={userSongs} onSelect={onSelect} onChange={onUserSongsChange} />
+      )}
       {searching && list.length === 0 && <p className="home__empty">見つかりませんでした</p>}
       <ul className="home__list">
         {list.map((song) => (
@@ -151,7 +169,7 @@ export function Home({ catalog, preview, onSelect, header, history }: HomeProps)
               <span className="home__song-sub">
                 {song.composer.ja}
                 {song.composer.ja !== '' && '・'}
-                {levelName(song.difficulty)}
+                {song.isUserSong ? '自分の曲' : levelName(song.difficulty)}
               </span>
             </button>
             <button

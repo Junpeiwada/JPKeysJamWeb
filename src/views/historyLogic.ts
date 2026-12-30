@@ -88,7 +88,7 @@ export function timeText(playedAt: number, day: HistoryDay, now: number, timeZon
 /** 譜面の名前。「ふつう・両手」。譜面が曲に無いときは undefined */
 export function arrangementText(record: PlayRecord, entry: SongEntry): string | undefined {
   const a = entry.arrangements.find((x) => x.id === record.arrangementID)
-  return a ? `${levelName(a.level)}・${handsName(a.hands)}` : undefined
+  return a ? `${entry.isUserSong ? '自分の曲' : levelName(a.level)}・${handsName(a.hands)}` : undefined
 }
 
 /** 今の曲一覧にある曲の記録だけ。順番はそのまま */

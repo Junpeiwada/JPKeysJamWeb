@@ -1,0 +1,79 @@
+.user-songs {
+  margin-top: 12px;
+}
+
+.user-songs__form,
+.user-songs__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-songs__name {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.user-songs__button {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.user-songs__button.is-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.user-songs__button:disabled {
+  opacity: 0.5;
+}
+
+.user-songs__error {
+  margin: 8px 0 0;
+  color: var(--accent-ink);
+}
+
+.user-songs__note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.user-songs__list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.user-songs__row {
+  border-bottom: 1px solid var(--line);
+}
+
+.user-songs__song {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 4px;
+  border: none;
+  background: none;
+  color: var(--text);
+  font-size: 16px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}

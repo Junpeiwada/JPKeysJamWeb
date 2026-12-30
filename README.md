@@ -9,6 +9,7 @@ iPhone・iPad 向けアプリ [JPKeysJam](https://apps.apple.com/jp/app/jpkeysja
 1. Android の Chrome でこのページを開きます。メニューの「ホーム画面に追加」でアプリのように使えます。
 2. MIDI 鍵盤は USB（OTG）でつなぎます。つないでいなくても、画面の鍵盤で弾けます。
 3. 最初に画面をタップすると音が出るようになります（ブラウザの決まりです）。
+4. ホームの「自分の曲」で、端末の MIDI ファイル（.mid）を開いて弾けます。右手はチャンネル 1、左手はチャンネル 2 です。曲はその端末のブラウザの中だけに保存され、どこにも送られません。
 
 ## 対応ブラウザ
 
@@ -31,4 +32,4 @@ npm run build   # 型チェックと本番ビルド（dist/）
 
 - 音源: GeneralUser GS v2.0.3 — S. Christian Collins（`public/licenses/GeneralUser-GS.txt`）
 - シンセサイザー: spessasynth_lib・spessasynth_core — Apache License 2.0
-- 曲: 作曲者の著作権が切れたものだけです。
+- 同梱の曲: 作曲者の著作権が切れたものだけです。
