@@ -23,6 +23,7 @@ export interface HomeProps {
   onUserSongsChange(): void
 }
 
+/** user は「自分の曲」の棚の「すべて」で開く一覧（タブには出さない） */
 type Tab = 'featured' | 'history' | 'genre' | 'user'
 
 /** おすすめの先頭の棚に出す最大曲数 */
@@ -104,15 +105,6 @@ export function Home({ catalog, preview, onSelect, header, history, userSongs, o
             >
               ジャンル
             </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === 'user'}
-              className={`home__tab${tab === 'user' ? ' is-selected' : ''}`}
-              onClick={() => setTab('user')}
-            >
-              自分の曲
-            </button>
           </div>
           {tab === 'genre' && (
             <div className="home__chips">
@@ -129,6 +121,17 @@ export function Home({ catalog, preview, onSelect, header, history, userSongs, o
             </div>
           )}
         </>
+      )}
+      {!searching && (tab === 'featured' || tab === 'user') && (
+        <UserSongs
+          key={tab}
+          view={tab === 'user' ? 'list' : 'shelf'}
+          userSongs={userSongs}
+          onSelect={onSelect}
+          onChange={onUserSongsChange}
+          onShowAll={() => setTab('user')}
+          onBack={() => setTab('featured')}
+        />
       )}
       {!searching && history && tab === 'featured' && shelf.length > 0 && (
         <>
@@ -157,10 +160,12 @@ export function Home({ catalog, preview, onSelect, header, history, userSongs, o
           onChange={() => setHistoryRev((n) => n + 1)}
         />
       )}
-      {!searching && tab === 'user' && (
-        <UserSongs userSongs={userSongs} onSelect={onSelect} onChange={onUserSongsChange} />
-      )}
       {searching && list.length === 0 && <p className="home__empty">見つかりませんでした</p>}
+      {!searching && tab === 'featured' && (
+        <div className="home__shelf-head">
+          <h2 className="home__shelf-title">おすすめ</h2>
+        </div>
+      )}
       <ul className="home__list">
         {list.map((song) => (
           <li key={song.id} className="home__row">

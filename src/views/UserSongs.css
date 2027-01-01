@@ -2,6 +2,18 @@
   margin-top: 12px;
 }
 
+.user-songs__form {
+  margin-top: 8px;
+}
+
+/* 追加のカードは破線とアクセント色で、曲のカードと区別する */
+.home__shelf-card.user-songs__add {
+  border: 1px dashed var(--accent);
+  background: none;
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
 .user-songs__form,
 .user-songs__row {
   display: flex;
